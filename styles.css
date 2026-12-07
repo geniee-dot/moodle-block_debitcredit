@@ -1,0 +1,29 @@
+.block-debitcredit .block-debitcredit-row {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 0.4rem;
+    margin-bottom: 0.4rem;
+}
+
+.block-debitcredit .block-debitcredit-rowlabel {
+    flex-basis: 100%;
+    font-size: 0.8rem;
+    color: #5a5a5a;
+}
+
+.block-debitcredit .btn {
+    min-height: 2.5rem;
+    white-space: normal;
+}
+
+.block-debitcredit [data-region="prompt"]:focus,
+.block-debitcredit [data-region="transaction"]:focus {
+    outline: 2px solid #0f6cbf;
+    outline-offset: 2px;
+}
+
+.block-debitcredit .block-debitcredit-hint summary {
+    cursor: pointer;
+    color: #0f6cbf;
+}

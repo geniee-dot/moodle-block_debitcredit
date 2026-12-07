@@ -1,0 +1,60 @@
+{{!
+    This file is part of Moodle - https://moodle.org/
+
+    Moodle is free software: you can redistribute it and/or modify
+    it under the terms of the GNU General Public License as published by
+    the Free Software Foundation, either version 3 of the License, or
+    (at your option) any later version.
+
+    Moodle is distributed in the hope that it will be useful,
+    but WITHOUT ANY WARRANTY; without even the implied warranty of
+    MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.  See the
+    GNU General Public License for more details.
+
+    You should have received a copy of the GNU General Public License
+    along with Moodle.  If not, see <https://www.gnu.org/licenses/>.
+}}
+{{!
+    @template block_debitcredit/exercise
+
+    The Double Entry Practice game. The JavaScript module fills in each transaction and step.
+
+    Context variables required for this template:
+    * uniqueid - A unique id for this block on the page.
+    * itemsjson - The transactions, as JSON.
+
+    Example context (json):
+    {
+        "uniqueid": "block_debitcredit_1",
+        "itemsjson": "[{\"transaction\":\"Paid rent of £{amount} from the bank\",\"debit\":\"Rent\",\"debitgroup\":\"expenses\",\"credit\":\"Bank\",\"creditgroup\":\"assets\",\"explanation\":\"\"}]"
+    }
+}}
+<div id="{{uniqueid}}" class="block-debitcredit" data-items="{{itemsjson}}">
+    <p class="small text-muted mb-2" data-region="score" aria-live="polite" hidden></p>
+
+    <p class="font-weight-bold mb-2" data-region="transaction"></p>
+
+    <p class="small text-muted mb-1" data-region="step"></p>
+    <p class="mb-2" id="{{uniqueid}}_prompt" data-region="prompt" tabindex="-1"></p>
+    <div class="mb-2" role="group" aria-labelledby="{{uniqueid}}_prompt" data-region="choices"></div>
+
+    <div class="mb-2" data-region="feedback" aria-live="polite"></div>
+
+    <button type="button" class="btn btn-primary btn-sm" data-action="next" hidden>
+        {{#str}}next, block_debitcredit{{/str}}
+    </button>
+    <button type="button" class="btn btn-primary btn-sm" data-action="new" hidden>
+        {{#str}}newtransaction, block_debitcredit{{/str}}
+    </button>
+
+    <details class="block-debitcredit-hint mt-3">
+        <summary>{{#str}}hint, block_debitcredit{{/str}}</summary>
+        <ul class="small mb-0 mt-1">
+            <li>{{#str}}hintdead, block_debitcredit{{/str}}</li>
+            <li>{{#str}}hintclic, block_debitcredit{{/str}}</li>
+            <li>{{#str}}hintreverse, block_debitcredit{{/str}}</li>
+        </ul>
+    </details>
+
+    <noscript>{{#str}}pluginname, block_debitcredit{{/str}}: JavaScript is needed for this practice game.</noscript>
+</div>
